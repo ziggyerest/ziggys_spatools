@@ -1096,7 +1096,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="topbar-logo">
       <div class="topbar-logo-icon">✈️</div>
       <span class="topbar-logo-text">SPA Flight Ops</span>
-      <span class="topbar-badge">v1.2.40</span>
+      <span class="topbar-badge">v1.2.42</span>
       <span class="topbar-badge" style="opacity:.6">428 routes</span>
       <button onclick="discordSignOut()" style="background:transparent;border:1px solid var(--border2);color:var(--text3);padding:3px 10px;border-radius:12px;cursor:pointer;font-size:.68rem;font-weight:600;font-family:'Inter',sans-serif">Sign out</button>
     </div>
@@ -1709,6 +1709,7 @@ function update() {
   curRoute = lookupRoute(numStr);
   fillFlightPaths(curRoute && curRoute.airport);
   renderNotams();
+  if (typeof dmApply === 'function') dmApply();
 
   // Route header
   const hdr = g('route-hdr');
@@ -2135,6 +2136,7 @@ function showRole(role, btn, cls) {
   g('role-'+role).classList.add('active');
   btn.classList.add('active', cls);
   if (role === 'atc') setTimeout(buildATC, 50);
+  if (role === 'dm' && typeof dmApply === 'function') dmApply();
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -4672,6 +4674,60 @@ function rankTitle() {
 
 
 
+
+// ── DECK MANAGER: fills [NAME], [DESTINATION]/[ARRIVAL], [AIRCRAFT], [TIME]/[TIME IN ARRIVAL], [WEATHER] from the Flight Tool inputs ──
+function dmTemplates() {
+  document.querySelectorAll('#role-dm .s-text.pf-cmd').forEach(function (el) {
+    if (!el.dataset.tpl) el.dataset.tpl = el.textContent;
+  });
+}
+function dmApply() {
+  dmTemplates();
+  var name = (g('inp-name') ? g('inp-name').value : '').trim() || '[NAME]';
+  var rid = (g('inp-rid') ? g('inp-rid').value : '').replace(/\D/g, '');
+  var f = rid ? routeFind(rid) : null;
+  var dest = f ? f.r.dest.replace(/\s*\[.*\]\s*$/, '') : '[DESTINATION]';
+  var ac = (g('inp-ac') ? g('inp-ac').value : '').trim() || (f ? f.r.ac : '') || '[AIRCRAFT]';
+  var box = document.getElementById('dm-wx-msg');
+  var temp = box ? (box.dataset.temp || '') : '';
+  var time = box ? (box.dataset.time || '') : '';
+  var weather = box ? (box.dataset.weather || '') : '';
+  document.querySelectorAll('#role-dm .s-text.pf-cmd').forEach(function (el) {
+    el.textContent = el.dataset.tpl
+      .replace(/\[NAME\]/g, name)
+      .replace(/\[DESTINATION\]/g, dest)
+      .replace(/\[ARRIVAL\]/g, dest)
+      .replace(/\[AIRCRAFT\]/g, ac)
+      .replace(/\[TIME IN ARRIVAL\]/g, time || '[TIME IN ARRIVAL]')
+      .replace(/\[TIME\]/g, time || '[TIME]')
+      .replace(/\[WEATHER\]/g, weather || '[WEATHER]')
+      .replace(/temperatures of X Fahrenheit and X Celsius/g, temp ? 'temperatures of ' + temp : 'temperatures of X Fahrenheit and X Celsius');
+  });
+}
+async function dmWeather() {
+  var msg = document.getElementById('dm-wx-msg');
+  if (!msg) return;
+  var rid = (g('inp-rid') ? g('inp-rid').value : '').replace(/\D/g, '');
+  var f = rid ? routeFind(rid) : null;
+  if (!f) { msg.textContent = 'Enter a valid route ID first.'; return; }
+  var icao = (f.r.dest.match(/\[(.*?)\]/) || [])[1] || '';
+  var c = ICAO_COORDS[icao];
+  if (!c) { msg.textContent = 'No coordinates for ' + icao + '. Type the temp, time and weather yourself.'; return; }
+  msg.textContent = 'Fetching weather...';
+  try {
+    var res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + c[0] + '&longitude=' + c[1] + '&current=temperature_2m,weather_code&timezone=auto');
+    var cur = (await res.json()).current;
+    var c_f = Math.round(cur.temperature_2m * 9 / 5 + 32);
+    var c_c = Math.round(cur.temperature_2m);
+    var WX = {0:'clear skies',1:'mostly clear',2:'partly cloudy',3:'overcast',45:'foggy',48:'foggy',51:'light drizzle',61:'light rain',63:'rain',65:'heavy rain',71:'light snow',73:'snow',75:'heavy snow',80:'rain showers',95:'thunderstorms'};
+    msg.dataset.temp = c_f + ' Fahrenheit and ' + c_c + ' Celsius';
+    msg.dataset.time = cur.time.split('T')[1].slice(0, 5);
+    msg.dataset.weather = WX[cur.weather_code] || 'clear';
+    msg.textContent = 'Weather at ' + icao + ' updated.';
+  } catch (e) { msg.textContent = 'Weather unavailable (check the internet connection).'; }
+  dmApply();
+}
+document.addEventListener('DOMContentLoaded', function () { dmTemplates(); });
 // ── DECK MANAGER sub-tab: visible/openable only with this Discord role ──
 var DM_ROLE_ID = '1194347013052047461';
 function dmApplyVisibility() {
