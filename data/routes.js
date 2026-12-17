@@ -285,7 +285,6 @@ const ROUTES = {
   "Summit Peak": {
     "icao": "KBJC",
     "routes": {
-      "SPA1225": { "dest": "The North Pole [XMAS]", "ac": "A350/B787" },
       "SPA1480": { "dest": "Kansas City [KMCI]", "ac": "A318/A319" },
       "SPA1482": { "dest": "Salt Lake City [KSLC]", "ac": "A318/A319" },
       "SPA1484": { "dest": "Omaha [KOMA]", "ac": "A318/A319" },
@@ -322,7 +321,8 @@ const ROUTES = {
       "SPA1552": { "dest": "Charlotte [KCLT]", "ac": "A321neo" },
       "SPA1554": { "dest": "Newark Liberty [KEWR]", "ac": "A321neo" },
       "SPA1555": { "dest": "Fort Myers [KRSW]", "ac": "A321neo" },
-      "SPA1557": { "dest": "Chicago O'Hare [KORD]", "ac": "A220/A320/B737" }
+      "SPA1557": { "dest": "Chicago O'Hare [KORD]", "ac": "A220/A320/B737" },
+      "SPA1225": { "dest": "North Pole [XMAS]", "ac": "A350/B787" }
     }
   },
   "Jackson Hole": {
