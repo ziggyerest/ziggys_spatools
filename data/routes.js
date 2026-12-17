@@ -285,6 +285,7 @@ const ROUTES = {
   "Summit Peak": {
     "icao": "KBJC",
     "routes": {
+      "SPA1225": { "dest": "The North Pole [XMAS]", "ac": "A350/B787" },
       "SPA1480": { "dest": "Kansas City [KMCI]", "ac": "A318/A319" },
       "SPA1482": { "dest": "Salt Lake City [KSLC]", "ac": "A318/A319" },
       "SPA1484": { "dest": "Omaha [KOMA]", "ac": "A318/A319" },
