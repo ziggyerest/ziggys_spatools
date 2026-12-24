@@ -1166,13 +1166,14 @@ document.addEventListener('DOMContentLoaded', function () {
 // ═══════════════════════════════════════════════════════════════
 //  DATA
 // ═══════════════════════════════════════════════════════════════
-const CHARTS = {"Summit Peak": {"Flight Plan A": "images/summit-peak/01.jpg", "Flight Plan B": "images/summit-peak/02.jpg", "Flight Plan C": "images/summit-peak/03.jpg", "Flight Plan D": "images/summit-peak/04.jpg", "Summit Peak Departure Ground Chart": "images/summit-peak/05.jpg", "Summit Peak Arrival Ground Chart": "images/summit-peak/06.jpg"}, "Mark Neris": {"Flight Plan A": "images/mark-neris/01.jpg", "Flight Plan B": "images/mark-neris/02.jpg", "Mark Neris Departure Ground Chart": "images/mark-neris/03.jpg", "Mark Neris Arrival Ground Chart": "images/mark-neris/04.jpg"}, "Punta Cana": {"Flight Plan A": "images/punta-cana/01.jpg", "Flight Plan B": "images/punta-cana/02.jpg", "Flight Plan C": "images/punta-cana/03.jpg", "Punta Cana Departure Ground Chart": "images/punta-cana/04.jpg", "Punta Cana Arrival Ground Chart": "images/punta-cana/05.jpg"}, "London Heathrow": {"Flight Plan A": "images/london-heathrow/01.jpg", "Flight Plan B": "images/london-heathrow/02.jpg", "Flight Plan C": "images/london-heathrow/03.jpg", "London Heathrow Departure Ground Chart": "images/london-heathrow/04.jpg", "London Heathrow Arrival Ground Chart": "images/london-heathrow/05.jpg"}, "Monbetsu": {"Flight Plan A": "images/monbetsu/01.jpg", "Flight Plan B": "images/monbetsu/02.jpg", "Flight Plan C (inoperable)": "images/monbetsu/03.jpg", "Flight Plan D": "images/monbetsu/04.jpg", "Monbetsu Departure Ground Chart": "images/monbetsu/05.jpg", "Monbetsu Arrival Ground Chart": "images/monbetsu/06.jpg"}, "Southwest Regional": {"Flight Plan A": "images/southwest-regional/01.jpg", "Flight Plan B": "images/southwest-regional/02.jpg", "Flight Plan C": "images/southwest-regional/03.jpg", "Southwest Regional Departure Ground Chart": "images/southwest-regional/04.jpg", "Southwest Regional Arrival Ground Chart": "images/southwest-regional/05.jpg"}, "Mesa Regional": {"Flight Plan A": "images/mesa-regional/01.jpg", "Flight Plan B": "images/mesa-regional/02.jpg", "Flight Plan C": "images/mesa-regional/03.jpg", "Flight Plan D": "images/mesa-regional/04.jpg", "Flight Plan E": "images/mesa-regional/05.jpg", "Flight Plan F": "images/mesa-regional/06.jpg", "Mesa Regional Departure Ground Chart": "images/mesa-regional/07.jpg", "Mesa Regional Arrival Ground Chart": "images/mesa-regional/08.jpg"}, "Jackson Hole": {"Flight Plan A": "images/jackson-hole/01.jpg", "Flight Plan B": "images/jackson-hole/02.jpg", "Flight Plan C": "images/jackson-hole/03.jpg", "Flight Plan D": "images/jackson-hole/04.jpg", "Jackson Hole Departure Ground Chart": "images/jackson-hole/05.jpg", "Jackson Hole Arrival Ground Chart": "images/jackson-hole/06.jpg"}};
+const CHARTS = {"Summit Peak": {"Flight Plan A": "images/summit-peak/01.jpg", "Flight Plan B": "images/summit-peak/02.jpg", "Flight Plan C": "images/summit-peak/03.jpg", "Flight Plan D": "images/summit-peak/04.jpg", "Summit Peak Departure Ground Chart": "images/summit-peak/05.jpg", "Summit Peak Arrival Ground Chart": "images/summit-peak/06.jpg"}, "Mark Neris": {"Flight Plan A": "images/mark-neris/01.jpg", "Flight Plan B": "images/mark-neris/02.jpg", "Mark Neris Departure Ground Chart": "images/mark-neris/03.jpg", "Mark Neris Arrival Ground Chart": "images/mark-neris/04.jpg"}, "Punta Cana": {"Flight Plan A": "images/punta-cana/01.jpg", "Flight Plan B": "images/punta-cana/02.jpg", "Flight Plan C": "images/punta-cana/03.jpg", "Punta Cana Departure Ground Chart": "images/punta-cana/04.jpg", "Punta Cana Arrival Ground Chart": "images/punta-cana/05.jpg"}, "London Heathrow": {"Flight Plan A": "images/london-heathrow/01.jpg", "Flight Plan B": "images/london-heathrow/02.jpg", "Flight Plan C": "images/london-heathrow/03.jpg", "London Heathrow Departure Ground Chart": "images/london-heathrow/04.jpg", "London Heathrow Arrival Ground Chart": "images/london-heathrow/05.jpg"}, "Monbetsu": {"Flight Plan A": "images/monbetsu/01.jpg", "Flight Plan B": "images/monbetsu/02.jpg", "Flight Plan C (inoperable)": "images/monbetsu/03.jpg", "Flight Plan D": "images/monbetsu/04.jpg", "Monbetsu Departure Ground Chart": "images/monbetsu/05.jpg", "Monbetsu Arrival Ground Chart": "images/monbetsu/06.jpg"}, "Southwest Regional": {"Flight Plan A": "images/southwest-regional/01.jpg", "Flight Plan B": "images/southwest-regional/02.jpg", "Flight Plan C": "images/southwest-regional/03.jpg", "Southwest Regional Departure Ground Chart": "images/southwest-regional/04.jpg", "Southwest Regional Arrival Ground Chart": "images/southwest-regional/05.jpg"}, "Mesa Regional": {"Flight Plan A": "images/mesa-regional/01.jpg", "Flight Plan B": "images/mesa-regional/02.jpg", "Flight Plan C": "images/mesa-regional/03.jpg", "Flight Plan D": "images/mesa-regional/04.jpg", "Flight Plan E": "images/mesa-regional/05.jpg", "Flight Plan F": "images/mesa-regional/06.jpg", "Mesa Regional Departure Ground Chart": "images/mesa-regional/07.jpg", "Mesa Regional Arrival Ground Chart": "images/mesa-regional/08.jpg"}, "Jackson Hole": {"Flight Plan A": "images/jackson-hole/01.jpg", "Flight Plan B": "images/jackson-hole/02.jpg", "Flight Plan C": "images/jackson-hole/03.jpg", "Flight Plan D": "images/jackson-hole/04.jpg", "Jackson Hole Departure Ground Chart": "images/jackson-hole/05.jpg", "Jackson Hole Arrival Ground Chart": "images/jackson-hole/06.jpg"}, "Ninoy Aquino International": {"Flight Plan A": "images/ninoy-aquino/02.jpg", "Flight Plan B": "images/ninoy-aquino/03.jpg", "Flight Plan C": "images/ninoy-aquino/04.jpg", "Flight Plan D": "images/ninoy-aquino/05.jpg", "Flight Plan E": "images/ninoy-aquino/06.jpg", "Ninoy Aquino International Departure Ground Chart": "images/ninoy-aquino/01.jpg"}};
 
 const CHART_MAP = {
   "Punta Cana":"Punta Cana","Mark Neris":"Mark Neris",
   "London Heathrow":"London Heathrow","Southwest Regional":"Southwest Regional",
   "Summit Peak":"Summit Peak","Jackson Hole":"Jackson Hole",
-  "Monbetsu":"Monbetsu","Mesa Regional":"Mesa Regional"
+  "Monbetsu":"Monbetsu","Mesa Regional":"Mesa Regional",
+  "Ninoy Aquino International":"Ninoy Aquino International"
 };
 
 // ═══════════════════════════════════════════════════════════════
@@ -1312,7 +1313,15 @@ const ICAO_COORDS = {OPIS:[33.5494,72.8496],
   ZSSS:[31.2,121.33],
   ZUCK:[29.72,106.64],
   ZUTF:[30.31,104.44],
-  RSW:[26.54,-81.76]
+  RSW:[26.54,-81.76],
+  RPMD:[7.09,125.58],RPVI:[10.73,122.51],RPVR:[11.40,123.28],RPMZ:[6.92,122.10],RPLI:[18.36,120.65],
+  WBKK:[5.94,116.05],WBSB:[4.95,114.93],ZSFZ:[25.93,119.36],ZFSZ:[25.97,119.38],
+  PTRO:[7.54,134.60],VDTI:[11.50,104.90],VDSA:[13.40,103.81],VLVT:[17.97,102.57],
+  RKPC:[33.51,127.53],VTBD:[13.81,100.63],ZHHH:[30.78,114.21],
+  VTCC:[18.77,98.97],WIPP:[-3.05,104.73],WIII:[-6.38,106.79],WPDL:[-8.46,125.57],
+  ZBYN:[37.75,112.63],VGHS:[23.79,90.40],VTSP:[8.12,98.33],
+  VOMM:[12.94,80.14],YSSY:[-33.95,151.18],YMML:[-37.67,144.84],OMAA:[24.44,54.65],
+  NZCH:[-43.48,172.53]
 };
 
 function haversineDist(lat1, lon1, lat2, lon2) {
@@ -1692,7 +1701,7 @@ function buildSO() {
 //  MAIN UPDATE
 // ═══════════════════════════════════════════════════════════════
 // flight paths per airport (from the Airport Charts PDF)
-var FLIGHT_PATHS = {"Summit Peak": [["Path A", ""], ["Path B", ""], ["Path C", "experienced only"], ["Path D", "experienced only"]], "Mark Neris": [["Path A", ""], ["Path B", ""]], "Punta Cana": [["Path A", "will be updated"], ["Path B", "will be updated"], ["Path C", "experienced only, will be updated"]], "London Heathrow": [["Path A", ""], ["Path B", ""], ["Path C", ""]], "Monbetsu Regional": [["Path A", ""], ["Path B", ""], ["Path C", "inoperable"], ["Path D", ""]], "Southwest Regional": [["Path A", ""], ["Path B", ""], ["Path C", ""]], "Mesa Gateway": [["Path A", ""], ["Path B", ""], ["Path C", ""], ["Path D", ""], ["Path E", ""], ["Path F", ""]], "Jackson Hole": [["Path A", ""], ["Path B", ""], ["Path C", ""], ["Path D", ""]]};
+var FLIGHT_PATHS = {"Summit Peak": [["Path A", ""], ["Path B", ""], ["Path C", "experienced only"], ["Path D", "experienced only"]], "Mark Neris": [["Path A", ""], ["Path B", ""]], "Punta Cana": [["Path A", "will be updated"], ["Path B", "will be updated"], ["Path C", "experienced only, will be updated"]], "London Heathrow": [["Path A", ""], ["Path B", ""], ["Path C", ""]], "Monbetsu Regional": [["Path A", ""], ["Path B", ""], ["Path C", "inoperable"], ["Path D", ""]], "Southwest Regional": [["Path A", ""], ["Path B", ""], ["Path C", ""]], "Mesa Gateway": [["Path A", ""], ["Path B", ""], ["Path C", ""], ["Path D", ""], ["Path E", ""], ["Path F", ""]], "Jackson Hole": [["Path A", ""], ["Path B", ""], ["Path C", ""], ["Path D", ""]], "Ninoy Aquino International": [["Path A", ""], ["Path B", ""], ["Path C", ""], ["Path D", ""], ["Path E", ""]]};
 var FP_NAME = { 'Monbetsu': 'Monbetsu Regional', 'Mesa Regional': 'Mesa Gateway' };
 function fillFlightPaths(airport) {
   var sel = g('inp-path');
@@ -4223,6 +4232,11 @@ var ATC_CHARTS = {
   "icao": "KDCA",
   "dep": "Juliett, Echo to Runway 01",
   "arr": "Bravo [X], Bravo, Papa to the ramp"
+ },
+ "Ninoy Aquino International": {
+  "icao": "RPLL",
+  "dep": "Alpha, Bravo to 31/13 (or Alpha, Yankee to 24, or Alpha, Bravo 4, Bravo, Yankee to 06)",
+  "arr": "Coming Soon"
  }
 };
 var AC_TOKEN_SEAT = [['A318','Airbus A318'],['A319','Airbus A319'],['A320','Airbus A320-231'],['A321','Airbus A321neo'],['A330','Airbus A330-941neo'],['A350','Airbus A350-900'],['A220','Airbus A220-300'],['737','Boeing 737 MAX 8'],['777','Boeing 777-300ER'],['787','Boeing 787-9 Dreamliner']];
