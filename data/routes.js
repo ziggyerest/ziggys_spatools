@@ -323,6 +323,7 @@ const ROUTES = {
       "SPA1555": { "dest": "Fort Myers [KRSW]", "ac": "A321neo" },
       "SPA1557": { "dest": "Chicago O'Hare [KORD]", "ac": "A220/A320/B737" },
       "SPA1225": { "dest": "North Pole [XMAS]", "ac": "A350/B787" }
+      "SPA2027": { "dest": "Tokyo Narita [RJAA]", "ac": "A350/B787" }
     }
   },
   "Jackson Hole": {
