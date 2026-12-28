@@ -53,15 +53,14 @@ const ROUTES = {
       "SPA056": { "dest": "Marseille [LFML]", "ac": "Widebody" },
       "SPA058": { "dest": "Berlin [EDDB]", "ac": "Widebody" },
       "SPA060": { "dest": "Madrid [LEMD]", "ac": "Widebody" },
-      "SPA062": { "dest": "Lisbon [LPPT]", "ac": "Widebody" },
-      "SPA064": { "dest": "Prague [LKPR]", "ac": "Widebody" },
-      "SPA066": { "dest": "Vienna [LOWW]", "ac": "Widebody" },
-      "SPA068": { "dest": "Bratislava [LZIB]", "ac": "Widebody" },
+      "SPA061": { "dest": "Lisbon [LPPT]", "ac": "Widebody" },
       "SPA070": { "dest": "Warsaw [EPWA]", "ac": "Widebody" },
       "SPA072": { "dest": "Brussels [EBBR]", "ac": "Widebody" },
       "SPA074": { "dest": "Amsterdam [EHAM]", "ac": "Widebody" },
+      "SPA075": { "dest": "Prague [LKPR]", "ac": "Widebody" },
+      "SPA076": { "dest": "Vienna [LOWW]", "ac": "Widebody" },
+      "SPA077": { "dest": "Bratislava [LZIB]", "ac": "Widebody" },
       "SPA520": { "dest": "Madeira [LPMA]", "ac": "Widebody" },
-      "SPA1313": { "dest": "Dublin [EIDW]", "ac": "A220/A320/B737" },
       "SPA006": { "dest": "Dubai [OMDB]", "ac": "A380/B747" },
       "SPA008": { "dest": "Tokyo [RJTT]", "ac": "A380/B747" }
     }
@@ -126,6 +125,7 @@ const ROUTES = {
       "SPA040": { "dest": "Cairo [HECA]", "ac": "Widebody" },
       "SPA042": { "dest": "Frankfurt [EDDF]", "ac": "Widebody" },
       "SPA044": { "dest": "Cook Islands [NCRG]", "ac": "Widebody" },
+      "SPA057": { "dest": "Auckland [NZAA]", "ac": "Widebody" },
       "SPA1300": { "dest": "Los Angeles [KLAX]", "ac": "Widebody" },
       "SPA1302": { "dest": "San Francisco [KSFO]", "ac": "Widebody" },
       "SPA1304": { "dest": "Fairbanks [PAFA]", "ac": "Widebody" },
@@ -138,14 +138,13 @@ const ROUTES = {
       "SPA020": { "dest": "Vienna [LOWW]", "ac": "Widebody" },
       "SPA022": { "dest": "Budapest [LHBP]", "ac": "Widebody" },
       "SPA024": { "dest": "Prague [LKPR]", "ac": "Widebody" },
-      "SPA076": { "dest": "New Delhi [VIDP]", "ac": "A380/B747" },
+      "SPA083": { "dest": "New Delhi [VIDP]", "ac": "A380/B747" },
       "SPA090": { "dest": "Istanbul [LTFM]", "ac": "A380/B747" },
       "SPA092": { "dest": "Johannesburg [FAOR]", "ac": "A380/B747" },
       "SPA001": { "dest": "London Heathrow [EGLL]", "ac": "A380/B747" },
       "SPA002": { "dest": "Tokyo Haneda [RJTT]", "ac": "A380/B747" },
       "SPA048": { "dest": "Shanghai Pudong [ZSPD]", "ac": "A380/B747" },
-      "SPA050": { "dest": "Mumbai [VABB]", "ac": "A380/B747" },
-      "SPA057": { "dest": "Auckland [NZAA]", "ac": "Widebody" }
+      "SPA050": { "dest": "Mumbai [VABB]", "ac": "A380/B747" }
     }
   },
   "London Heathrow": {
@@ -235,10 +234,10 @@ const ROUTES = {
       "SPA091": { "dest": "Washington Dulles [KIAD]", "ac": "Widebody" },
       "SPA093": { "dest": "Johannesburg [FAOR]", "ac": "Widebody" },
       "SPA095": { "dest": "Cape Town [FACT]", "ac": "Widebody" },
-      "SPA086": { "dest": "Perth [YPPH]", "ac": "A380/B747" },
-      "SPA088": { "dest": "Singapore [WSSS]", "ac": "A380/B747" },
-      "SPA103": { "dest": "Islamabad [OPIS]", "ac": "A350/787" },
-      "SPA105": { "dest": "San Francisco [KSFO]", "ac": "A220/A320/B737" }
+      "SPA086": { "dest": "Perth [YPPH]", "ac": "Widebody" },
+      "SPA088": { "dest": "Singapore [WSSS]", "ac": "Widebody" },
+      "SPA103": { "dest": "Islamabad [OPIS]", "ac": "Widebody" },
+      "SPA105": { "dest": "San Francisco [KSFO]", "ac": "Widebody" }
     }
   },
   "Southwest Regional": {
@@ -322,7 +321,18 @@ const ROUTES = {
       "SPA1554": { "dest": "Newark Liberty [KEWR]", "ac": "A321neo" },
       "SPA1555": { "dest": "Fort Myers [KRSW]", "ac": "A321neo" },
       "SPA1557": { "dest": "Chicago O'Hare [KORD]", "ac": "A220/A320/B737" },
-      "SPA1225": { "dest": "North Pole [XMAS]", "ac": "A350/B787" }
+      "SPA1559": { "dest": "Montreal [CYUL]", "ac": "A220/A320/B737" },
+      "SPA062": { "dest": "Rome [LIRF]", "ac": "Widebody" },
+      "SPA063": { "dest": "Barcelona [LEBL]", "ac": "Widebody" },
+      "SPA064": { "dest": "London Gatwick [EGKK]", "ac": "Widebody" },
+      "SPA065": { "dest": "Tokyo Narita [RJAA]", "ac": "Widebody" },
+      "SPA066": { "dest": "Frankfurt [EDDF]", "ac": "Widebody" },
+      "SPA067": { "dest": "Paris Orly [LFPO]", "ac": "Widebody" },
+      "SPA068": { "dest": "Zurich [LSZH]", "ac": "Widebody" },
+      "SPA069": { "dest": "Sapporo New Chitose [RJCC]", "ac": "Widebody" },
+      "SPA570": { "dest": "Reykjavik [BIRK]", "ac": "Widebody" },
+      "SPA571": { "dest": "Sint Maarten [TNCM]", "ac": "Widebody" },
+      "SPA1225": { "dest": "North Pole [XMAS]", "ac": "Widebody" }
     }
   },
   "Jackson Hole": {
@@ -369,26 +379,23 @@ const ROUTES = {
       "SPA1814": { "dest": "Tokyo Narita [RJAA]", "ac": "A220/A320" },
       "SPA1815": { "dest": "Osaka Itami [RJOO]", "ac": "A220/A320" },
       "SPA1824": { "dest": "Niigata [RJSN]", "ac": "A220/A320" },
-      "SPA511": { "dest": "Ulaanbaatar [ZMCK]", "ac": "A220/A320" },
-      "SPA512": { "dest": "Singapore [WSSS]", "ac": "A220/A320" },
-      "SPA502": { "dest": "Guam [PGUM]", "ac": "B737MAX8" },
-      "SPA503": { "dest": "Manila [RPLL]", "ac": "B737MAX8" },
-      "SPA504": { "dest": "Bangkok [VTBS]", "ac": "B737MAX8" },
-      "SPA1819": { "dest": "Fukuoka [RJFF]", "ac": "B737MAX8" },
       "SPA1820": { "dest": "Sendai [RJSS]", "ac": "B737MAX8" },
       "SPA1821": { "dest": "Nagoya [RJGG]", "ac": "B737MAX8" },
+      "SPA508": { "dest": "Harbin [ZYHB]", "ac": "A321neo" },
+      "SPA518": { "dest": "Osaka Kansai [RJBB]", "ac": "A321neo" },
+      "SPA534": { "dest": "Komatsu [RJNK]", "ac": "A321neo" },
+      "SPA511": { "dest": "Ulaanbaatar [ZMCK]", "ac": "A220/A320" },
+      "SPA504": { "dest": "Bangkok [VTBS]", "ac": "B737MAX8" },
+      "SPA1819": { "dest": "Fukuoka [RJFF]", "ac": "B737MAX8" },
       "SPA501": { "dest": "Hong Kong [VHHH]", "ac": "A321neo" },
       "SPA505": { "dest": "Busan [RKPK]", "ac": "A321neo" },
       "SPA506": { "dest": "Beijing Capital [ZBAA]", "ac": "A321neo" },
       "SPA507": { "dest": "Shanghai Pudong [ZSPD]", "ac": "A321neo" },
-      "SPA508": { "dest": "Harbin [ZYHB]", "ac": "A321neo" },
       "SPA509": { "dest": "Kuala Lumpur [WMKK]", "ac": "A321neo" },
       "SPA513": { "dest": "Ho Chi Minh City [VVTS]", "ac": "A321neo" },
       "SPA514": { "dest": "Guangzhou [ZGGG]", "ac": "A321neo" },
       "SPA515": { "dest": "Taipei Taoyuan [RCTP]", "ac": "A321neo" },
       "SPA516": { "dest": "Kaohsiung [RCKH]", "ac": "A321neo" },
-      "SPA517": { "dest": "Mactan-Cebu [RPVM]", "ac": "A321neo" },
-      "SPA518": { "dest": "Osaka Kansai [RJBB]", "ac": "A321neo" },
       "SPA519": { "dest": "Hanoi [VVNB]", "ac": "A321neo" },
       "SPA521": { "dest": "Shenzhen [ZGSZ]", "ac": "A321neo" },
       "SPA522": { "dest": "Shanghai Hongqiao [ZSSS]", "ac": "A321neo" },
@@ -402,8 +409,11 @@ const ROUTES = {
       "SPA530": { "dest": "Nanjing [ZSNJ]", "ac": "A321neo" },
       "SPA531": { "dest": "Phnom Penh [VDPP]", "ac": "A321neo" },
       "SPA532": { "dest": "Da Nang [VVDN]", "ac": "A321neo" },
+      "SPA517": { "dest": "Mactan-Cebu [RPVM]", "ac": "A321neo" },
+      "SPA512": { "dest": "Singapore [WSSS]", "ac": "A220/A320" },
+      "SPA502": { "dest": "Guam [PGUM]", "ac": "B737MAX8" },
+      "SPA503": { "dest": "Manila [RPLL]", "ac": "B737MAX8" },
       "SPA533": { "dest": "Bali Denpasar [WADD]", "ac": "A321neo" },
-      "SPA534": { "dest": "Komatsu [RJNK]", "ac": "A321neo" },
       "SPA535": { "dest": "Jakarta [WIII]", "ac": "A321neo" },
       "SPA536": { "dest": "Honolulu [PHNL]", "ac": "A321neo" }
     }
@@ -444,7 +454,9 @@ const ROUTES = {
       "SPA1881": { "dest": "Rochester [KROC]", "ac": "A321neo" },
       "SPA1882": { "dest": "San Antonio [KSAT]", "ac": "A321neo" },
       "SPA1700": { "dest": "Nashville [KBNA]", "ac": "A321neo" },
-      "SPA1676": { "dest": "Tampa [KTPA]", "ac": "A321neo" }
+      "SPA1705": { "dest": "Tampa [KTPA]", "ac": "A321neo" },
+      "SPA1701": { "dest": "McAllen [KMFE]", "ac": "A321neo" },
+      "SPA1703": { "dest": "Harlingen [KHRL]", "ac": "A321neo" }
     }
   },
   "Paine Field": {
@@ -477,34 +489,6 @@ const ROUTES = {
       "SPA1614": { "dest": "Minneapolis [KMSP]", "ac": "A321neo" },
       "SPA1616": { "dest": "Charlotte [KCLT]", "ac": "A321neo" },
       "SPA1618": { "dest": "Chicago [KORD]", "ac": "A321neo" }
-    }
-  },
-  "Ronald Reagan": {
-    "icao": "KDCA",
-    "routes": {
-      "SPA460": { "dest": "Ottawa [CYOW]", "ac": "A318/A319" },
-      "SPA462": { "dest": "Montreal [CYUL]", "ac": "A318/A319" },
-      "SPA464": { "dest": "Toronto [CYYZ]", "ac": "A318/A319" },
-      "SPA1676": { "dest": "Tampa [KTPA]", "ac": "A318/A319" },
-      "SPA1678": { "dest": "Atlanta [KATL]", "ac": "A318/A319" },
-      "SPA1680": { "dest": "Chicago [KORD]", "ac": "A318/A319" },
-      "SPA1682": { "dest": "St. Louis [KSTL]", "ac": "A318/A319" },
-      "SPA1684": { "dest": "Cleveland [KCLE]", "ac": "A318/A319" },
-      "SPA1686": { "dest": "Pittsburgh [KPIT]", "ac": "A318/A319" },
-      "SPA1688": { "dest": "Columbus [KCMH]", "ac": "A318/A319" },
-      "SPA1690": { "dest": "Rochester [KROC]", "ac": "A318/A319" },
-      "SPA1700": { "dest": "Nashville [KBNA]", "ac": "A220/A320/B737" },
-      "SPA1702": { "dest": "Kansas City [KMCI]", "ac": "A220/A320/B737" },
-      "SPA1704": { "dest": "Miami [KMIA]", "ac": "A220/A320/B737" },
-      "SPA1706": { "dest": "San Antonio [KSAT]", "ac": "A220/A320/B737" },
-      "SPA1708": { "dest": "Dallas [KDFW]", "ac": "A220/A320/B737" },
-      "SPA1710": { "dest": "New Orleans [KMSY]", "ac": "A220/A320/B737" },
-      "SPA1712": { "dest": "Minneapolis [KMSP]", "ac": "A220/A320/B737" },
-      "SPA470": { "dest": "Mexico City [MMMX]", "ac": "A321neo" },
-      "SPA472": { "dest": "Monterrey [MMMY]", "ac": "A321neo" },
-      "SPA476": { "dest": "Winnipeg [CYWG]", "ac": "A321neo" },
-      "SPA1720": { "dest": "Denver [KDEN]", "ac": "A321neo" },
-      "SPA1722": { "dest": "Tucson [KTUS]", "ac": "A321neo" }
     }
   },
   "Ninoy Aquino International": {
@@ -576,16 +560,17 @@ const ROUTES = {
       "SPA614": { "dest": "Bahrain [OBBI]", "ac": "Widebody" },
       "SPA615": { "dest": "Auckland [NZAA]", "ac": "Widebody" },
       "SPA616": { "dest": "Christchurch [NZCH]", "ac": "Widebody" },
-      "SPA618": { "dest": "Honolulu [PHNL]", "ac": "Widebody" },
-      "SPA619": { "dest": "Frankfurt [EDDF]", "ac": "Widebody" },
-      "SPA620": { "dest": "Amsterdam [EHAM]", "ac": "Widebody" },
-      "SPA621": { "dest": "Calgary [CYYC]", "ac": "Widebody" },
+      "SPA617": { "dest": "Honolulu [PHNL]", "ac": "Widebody" },
+      "SPA618": { "dest": "Frankfurt [EDDF]", "ac": "Widebody" },
+      "SPA619": { "dest": "Amsterdam [EHAM]", "ac": "Widebody" },
+      "SPA620": { "dest": "Calgary [CYYC]", "ac": "Widebody" },
+      "SPA621": { "dest": "Barcelona [LEBL]", "ac": "Widebody" },
       "SPA622": { "dest": "Vancouver [CYVR]", "ac": "Widebody" },
-      "SPA623": { "dest": "Zurich [LSZH]", "ac": "Widebody/A380/B747" },
-      "SPA624": { "dest": "New York JFK [KJFK]", "ac": "Widebody/A380/B747" },
-      "SPA627": { "dest": "Toronto Pearson [CYYZ]", "ac": "Widebody/A380/B747" },
-      "SPA627": { "dest": "Prague Airport [LKPR]", "ac": "Widebody/A380/B747" },
-      "SPA628": { "dest": "Chhatrapati Shivaji Maharaj International [VABB]", "ac": "Widebody/A380/B747" }
+      "SPA623": { "dest": "Zurich [LSZH]", "ac": "Widebody" },
+      "SPA624": { "dest": "New York JFK [KJFK]", "ac": "Widebody" },
+      "SPA627": { "dest": "Toronto Pearson [CYYZ]", "ac": "Widebody" },
+      "SPA627": { "dest": "Prague [LKPR]", "ac": "Widebody" },
+      "SPA628": { "dest": "Mumbai [VABB]", "ac": "Widebody" }
     }
   },
 };
