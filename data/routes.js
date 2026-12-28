@@ -569,7 +569,7 @@ const ROUTES = {
       "SPA623": { "dest": "Zurich [LSZH]", "ac": "Widebody" },
       "SPA624": { "dest": "New York JFK [KJFK]", "ac": "Widebody" },
       "SPA627": { "dest": "Toronto Pearson [CYYZ]", "ac": "Widebody" },
-      "SPA627": { "dest": "Prague [LKPR]", "ac": "Widebody" },
+      "SPA629": { "dest": "Prague [LKPR]", "ac": "Widebody" },
       "SPA628": { "dest": "Mumbai [VABB]", "ac": "Widebody" }
     }
   },
