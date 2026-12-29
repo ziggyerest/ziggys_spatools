@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v1791443900 -->
+<!-- v1791444200 -->
 <html lang="en">
 <head>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
@@ -306,13 +306,27 @@ input::placeholder{color:var(--text3)}
   background:rgba(34,197,94,.12)!important;
   border-color:rgba(34,197,94,.4)!important;
 }
-/* copied: stays green until the next item is copied */
+/* copied: item stays green until the page/tab is closed */
 .copied{
-  background:rgba(34,197,94,.10)!important;
-  border-color:rgba(34,197,94,.35)!important;
+  background:rgba(34,197,94,.14)!important;
+  border-color:rgba(34,197,94,.5)!important;
+}
+.s-block.copied,.rc.copied,.greet-card.copied{
+  background:rgba(34,197,94,.14)!important;
+  border-color:rgba(34,197,94,.5)!important;
 }
 .s-block.copied::before,.rc.copied::before{
   opacity:1;background:var(--green);
+}
+.cl-cmd.copied{
+  background:rgba(34,197,94,.16);
+  box-shadow:0 0 0 3px rgba(34,197,94,.18);
+  border-radius:6px;
+}
+.roles-tab-btn.copied,.cl-item.copied{
+  background:rgba(34,197,94,.16)!important;
+  border-color:rgba(34,197,94,.5)!important;
+  box-shadow:inset 0 0 0 1px rgba(34,197,94,.4);
 }
 
 /* ── ROLE CARDS ──────────────────────────────────────── */
@@ -616,6 +630,7 @@ input::placeholder{color:var(--text3)}
 }
 .frow{cursor:pointer;border-bottom:1px solid var(--border);transition:background .15s}
 .frow:hover{background:rgba(59,130,246,.05)!important}
+.frow.copied{background:rgba(34,197,94,.14)!important;box-shadow:inset 3px 0 0 var(--green)}
 
 /* ── CHECKLIST ───────────────────────────────────────── */
 .cl-phase{margin-bottom:22px}
@@ -1594,6 +1609,7 @@ function buildFOChecklist() {
             +'<span class="cl-text" style="'+textStyle+'">'+item.text+'</span>'
             +(item.cmd
               ? '<span class="cl-cmd" style="'+cmdStyle+'" onclick="event.stopPropagation();cpText(this.dataset.t,this)" data-t="'+safe.replace(/"/g,'&quot;')+'">'+resolved+' <span style="color:var(--sub);font-size:.65rem">(click to copy)</span></span>'
+
               : '')
             +'</div></div>';
         }).join('')
@@ -2074,7 +2090,7 @@ function renderCCArm() {
   const pl = g('cc-plane').value;
   const sc = pl && BR_SCRIPTS[pl];
   if (!sc) { box.innerHTML = pl ? '<div class="info-box">No arming scripts for ' + pl + ' yet.</div>' : ''; return; }
-  const block = (l) => '<div class="s-block" onclick="cpText(this.dataset.t)" data-t="' + l.replace(/"/g, '&quot;') + '"><span class="copy-hint">click to copy</span><div class="s-text pf-cmd">' + l + '</div></div>';
+  const block = (l) => '<div class="s-block" onclick="cpText(this.dataset.t,this)" data-t="' + l.replace(/"/g, '&quot;') + '"><span class="copy-hint">click to copy</span><div class="s-text pf-cmd">' + l + '</div></div>';
   box.innerHTML = '<div class="s-section"><h3>Arming · ' + pl + '</h3>' + sc.arm.map(block).join('') + '</div>'
     + '<div class="s-section"><h3>Disarming · ' + pl + '</h3>' + sc.disarm.map(block).join('') + '</div>';
 }
@@ -2092,7 +2108,7 @@ function renderCC() {
     const isRP = s.t.startsWith('-') && s.t.endsWith('-');
     const isCmd = s.t.startsWith(':') || s.t.startsWith('!');
     const fg = isRP ? '#5b9ec9' : isCmd ? '#0fa3b1' : '#e6edf3';
-    return `<div class="s-block" onclick="cpText('${display.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}')" style="margin-bottom:8px">
+    return `<div class="s-block" onclick="cpText('${display.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}',this)" style="margin-bottom:8px">
       <span class="copy-hint">click to copy</span>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
         <div class="s-text" style="color:${fg}">${display}</div>
@@ -2115,14 +2131,10 @@ function cp(el) {
   const text = el.querySelector('.s-text').textContent;
   cpText(text, el);
 }
-let copiedEls = [];
 function markCopied(el) {
   if (!el) return;
-  copiedEls.forEach(x => x.classList && x.classList.remove('copied'));
-  copiedEls = Array.isArray(el) ? el : [el];
-  copiedEls.forEach(x => x.classList && x.classList.add('copied'));
-  setTimeout(function(){ el.classList.remove('copied'); }, 600);
-  setTimeout(function(){ el.classList.add('copied'); }, 600);
+  const list = Array.isArray(el) ? el : [el];
+  list.forEach(x => { if (x && x.classList) x.classList.add('copied'); });
 }
 function cpText(text, el) {
   navigator.clipboard.writeText(text).catch(()=>{
@@ -2748,10 +2760,11 @@ document.addEventListener('click', function(e) {
 });
 
 
-function copyAllSO() {
+function copyAllSO(btn) {
   const blocks = document.querySelectorAll('#so-scripts .s-text');
   const text = Array.from(blocks).map(b=>b.textContent).join(' | !wait 5 | ');
   cpText(text);
+  markCopied(btn || event && event.target);
 }
 
 
@@ -2779,10 +2792,7 @@ function fleetFilter(type, btn) {
 }
 function copyFleetRow(row, name) {
   cpText(name);
-  var orig = row.style.background;
-  row.style.background = '#071a0e';
-  row.style.transition = 'none';
-  setTimeout(function(){ row.style.background = orig; row.style.transition = 'background .15s'; }, 500);
+  markCopied(row);
 }
 // ── GROUND CREW ──────────────────────────────────────────────
 function selGC(tab, btn) {
@@ -3316,6 +3326,7 @@ function copyGeneralTrivia(btn) {
   });
   if (parts.length && parts[parts.length - 1].indexOf('!wait') === 0) parts.pop();
   cpText(parts.join(' | '));
+  markCopied(btn);
   var old = btn.textContent;
   btn.textContent = '✓ Copied!';
   setTimeout(function () { btn.textContent = old; }, 1500);
@@ -4341,7 +4352,7 @@ async function riCheckWeather() {
   var lines = await Promise.all([riWeatherFor(ROUTES[f.dep].icao), riWeatherFor(destIcao)]);
   out.innerHTML = lines.map(function (l) { return '<div style="padding:4px 2px">' + l + '</div>'; }).join('');
 }
-function copyRouteInfo() { var t = g('ri-out').dataset.txt; if (t) cpText(t); }
+function copyRouteInfo(btn) { var t = g('ri-out').dataset.txt; if (t) { cpText(t); markCopied(btn); } }
 // ── TRIVIA GENERATOR ──
 var TRIVIA_BANK = {
  "General": [

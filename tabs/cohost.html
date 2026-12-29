@@ -177,7 +177,7 @@
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
       <div class="form-group" style="max-width:220px"><label>Category</label><select id="tg-cat"><option>General</option><option>Aviation</option><option>Trivia bank (640)</option></select></div>
       <button class="roles-tab-btn active" onclick="genTrivia()">🎲 Generate question</button>
-      <button class="roles-tab-btn" onclick="cpText(g('tg-out').value)">📋 Copy</button>
+      <button class="roles-tab-btn" onclick="cpText(g('tg-out').value,this)">📋 Copy</button>
     </div>
     <textarea id="tg-out" rows="3" readonly style="margin-top:10px;font-family:var(--mono,monospace);font-size:.8rem" placeholder="Press Generate question"></textarea>
     <div style="font-size:.72rem;color:var(--text3);margin-top:6px">Questions won't repeat until every question in the category has been used.</div>
