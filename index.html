@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v1791443075 -->
+<!-- v1791443900 -->
 <html lang="en">
 <head>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
@@ -305,6 +305,14 @@ input::placeholder{color:var(--text3)}
 .flash{
   background:rgba(34,197,94,.12)!important;
   border-color:rgba(34,197,94,.4)!important;
+}
+/* copied: stays green until the next item is copied */
+.copied{
+  background:rgba(34,197,94,.10)!important;
+  border-color:rgba(34,197,94,.35)!important;
+}
+.s-block.copied::before,.rc.copied::before{
+  opacity:1;background:var(--green);
 }
 
 /* ── ROLE CARDS ──────────────────────────────────────── */
@@ -1585,7 +1593,7 @@ function buildFOChecklist() {
             +'<div style="flex:1">'
             +'<span class="cl-text" style="'+textStyle+'">'+item.text+'</span>'
             +(item.cmd
-              ? '<span class="cl-cmd" style="'+cmdStyle+'" onclick="event.stopPropagation();cpText(\''+safe+'\')">'+resolved+' <span style="color:var(--sub);font-size:.65rem">(click to copy)</span></span>'
+              ? '<span class="cl-cmd" style="'+cmdStyle+'" onclick="event.stopPropagation();cpText(this.dataset.t,this)" data-t="'+safe.replace(/"/g,'&quot;')+'">'+resolved+' <span style="color:var(--sub);font-size:.65rem">(click to copy)</span></span>'
               : '')
             +'</div></div>';
         }).join('')
@@ -2105,16 +2113,24 @@ function showToast() {
 }
 function cp(el) {
   const text = el.querySelector('.s-text').textContent;
-  cpText(text);
-  el.classList.add('copied');
-  setTimeout(()=>el.classList.remove('copied'), 600);
+  cpText(text, el);
 }
-function cpText(text) {
+let copiedEls = [];
+function markCopied(el) {
+  if (!el) return;
+  copiedEls.forEach(x => x.classList && x.classList.remove('copied'));
+  copiedEls = Array.isArray(el) ? el : [el];
+  copiedEls.forEach(x => x.classList && x.classList.add('copied'));
+  setTimeout(function(){ el.classList.remove('copied'); }, 600);
+  setTimeout(function(){ el.classList.add('copied'); }, 600);
+}
+function cpText(text, el) {
   navigator.clipboard.writeText(text).catch(()=>{
     const ta=document.createElement('textarea');
     ta.value=text;document.body.appendChild(ta);ta.select();
     document.execCommand('copy');ta.remove();
   });
+  if (el) markCopied(el);
   showToast();
 }
 
@@ -2569,6 +2585,7 @@ function greetCopy(card, text) {
   document.querySelectorAll('.greet-card.flash').forEach(function(c){c.classList.remove('flash');});
   card.classList.add('flash');
   setTimeout(function(){card.classList.remove('flash');},600);
+  markCopied(card);
   showToast();
 }
 
@@ -2598,6 +2615,7 @@ function rcopy(el) {
   document.querySelectorAll('.rc.flash').forEach(function(c){c.classList.remove('flash');});
   el.classList.add('flash');
   setTimeout(function(){el.classList.remove('flash');},500);
+  markCopied(el);
   showToast();
 }
 
@@ -2951,6 +2969,9 @@ function copyAtcScript(el) {
   }
   el.style.filter = 'brightness(1.5)';
   setTimeout(function(){ el.style.filter = ''; }, 400);
+  el.style.background = 'rgba(34,197,94,.15)';
+  el.style.borderColor = 'rgba(34,197,94,.5)';
+  setTimeout(function(){ el.style.background = ''; el.style.borderColor = ''; }, 1200);
 }
 
 
