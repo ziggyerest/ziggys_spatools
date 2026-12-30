@@ -1047,6 +1047,33 @@ input:focus,select:focus,textarea:focus{outline:none !important;border-color:var
 ::selection{background:rgba(255,138,101,.35)}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(120,140,255,.25);border-radius:999px}::-webkit-scrollbar-track{background:transparent}
 </style>
+<style id="settings-cog">
+/* Cog button pinned to the bottom of the sidebar */
+.spa-cog{
+  display:flex;align-items:center;gap:10px;
+  width:100%;margin-top:14px;
+  background:rgba(30,37,72,.55);
+  color:var(--text2);
+  border:1px solid var(--border2);
+  border-radius:12px;
+  padding:9px 12px;
+  font-family:'Inter',sans-serif;font-weight:600;font-size:.82rem;
+  cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s,box-shadow .2s;
+  box-shadow:none;
+}
+.spa-cog svg{color:var(--text3)}
+.spa-cog:hover{background:rgba(79,240,224,.1);color:var(--text);border-color:var(--accent)}
+.spa-cog:hover svg{color:var(--accent)}
+.spa-cog.active{background:linear-gradient(90deg,rgba(79,240,224,.22),rgba(178,140,255,.08));color:var(--accent);border-color:transparent;box-shadow:inset 3px 0 0 var(--accent),0 0 24px rgba(79,240,224,.12)}
+.spa-cog.active svg{color:var(--accent)}
+@media (min-width: 901px){
+  .spa-cog{margin-top:auto}   /* push to the very bottom of the sidebar */
+}
+@media (max-width: 900px){
+  .spa-cog{margin-top:6px}
+}
+</style>
 </head>
 <body>
 <div id="slot-flight"></div>
@@ -1066,13 +1093,14 @@ input:focus,select:focus,textarea:focus{outline:none !important;border-color:var
 <div id="slot-permissions"></div>
 <div id="slot-suggest"></div>
 <div id="slot-gct"></div>
+<div id="slot-settings"></div>
 <script src="data/routes.js"></script>
 <script src="data/notams.js"></script>
 <script>
 // Loads each tab from its own file in the tabs folder before the rest of the tool starts.
 // To edit a tab, open its file in tabs/ (for example tabs/cc.html).
 (function () {
-  var TABS = ["flight","cc","cm","charts","pf","ss","roles","fleet","greet","gc","cohost","briefing","atc","routeinfo","permissions","suggest","gct"];
+  var TABS = ["flight","cc","cm","charts","pf","ss","roles","fleet","greet","gc","cohost","briefing","atc","routeinfo","permissions","suggest","gct","settings"];
   TABS.forEach(function (name) {
     var slot = document.getElementById("slot-" + name);
     var xhr = new XMLHttpRequest();
@@ -1143,6 +1171,13 @@ document.addEventListener('DOMContentLoaded', function () {
       <button onclick="showPage('permissions',this);permLoad()" data-admin-only="1" style="display:none">🔑 Permissions</button>
       <button onclick="showPage('suggest',this)">💡 Suggestions</button>
   </nav>
+  <button id="spa-cog" class="spa-cog" onclick="showPage('settings',this)" aria-label="Settings" title="Settings">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+    </svg>
+    <span>Settings</span>
+  </button>
 </div>
 
 <!-- ═══════════════════════  FLIGHT TOOL  ═══════════════════════ -->
@@ -2158,6 +2193,7 @@ function showPage(p, btn) {
   if (typeof LOCKED !== 'undefined' && LOCKED[p]) { g('toast').textContent = 'Locked: requires the ' + LOCKED[p] + ' role'; showToast(); return; }
   document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
   document.querySelectorAll('.main-nav button').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.spa-cog').forEach(b=>b.classList.remove('active'));
   var pg = g('page-'+p);
   if (pg) pg.classList.add('active');
   btn.classList.add('active');
@@ -2166,6 +2202,7 @@ function showPage(p, btn) {
   if (p==='fleet') { setTimeout(renderFleet,0); }
   if (p==='flight') { setTimeout(update,0); }
   if (p==='suggest') renderSuggestGate();
+  if (p==='settings') { setTimeout(spaSettingsRender,0); }
 }
 function showRole(role, btn, cls) {
   document.querySelectorAll('.role-panel').forEach(p=>p.classList.remove('active'));
@@ -4993,6 +5030,126 @@ function cmSub(n){
   document.querySelectorAll('#page-cm .cm-sub').forEach(function(p){ p.style.display = p.dataset.n===n ? 'block' : 'none'; });
   document.querySelectorAll('#page-cm .cm-sbtn').forEach(function(b){ b.classList.toggle('active', b.dataset.n===n); });
 }
+</script>
+<script>
+// ── Settings tab: account + background / colour picker ─────────────────────
+(function () {
+  var KEY = 'spa_user_bg';
+  var cur = { hue: 320, sat: 0.6, val: 0.55 };
+  var dragging = null;
+
+  function hsvToRgb(h, s, v) {
+    var i = Math.floor(h / 60) % 6, f = h / 60 - Math.floor(h / 60);
+    var p = v * (1 - s), q = v * (1 - f * s), t = v * (1 - (1 - f) * s), r, g, b;
+    switch (i) {
+      case 0: r = v; g = t; b = p; break;
+      case 1: r = q; g = v; b = p; break;
+      case 2: r = p; g = v; b = t; break;
+      case 3: r = p; g = q; b = v; break;
+      case 4: r = t; g = p; b = v; break;
+      case 5: r = v; g = p; b = q; break;
+    }
+    return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
+  }
+  function rgbStr(arr) { return 'rgb(' + arr[0] + ',' + arr[1] + ',' + arr[2] + ')'; }
+  function isLight(col) {
+    var m = col && col.match(/rgb\((\d+),(\d+),(\d+)/);
+    if (!m) return false;
+    return (parseInt(m[1]) + parseInt(m[2]) + parseInt(m[3])) / 3 > 160;
+  }
+
+  function getBgStyle() { var el = document.getElementById('spa-user-bg'); if (!el) { el = document.createElement('style'); el.id = 'spa-user-bg'; document.head.appendChild(el); } return el; }
+  function applyBg(color) {
+    var el = getBgStyle();
+    if (color === null) el.textContent = '';
+    else el.textContent = 'html,body{background:' + color + ' !important;background-attachment:fixed}body::before,body::after{display:none !important}';
+    var pv = document.getElementById('spa-preview');
+    if (pv) { pv.style.background = color || 'transparent'; pv.style.color = (color && isLight(color)) ? '#111' : '#fff'; }
+  }
+
+  function updatePick() {
+    var sv = document.getElementById('spa-sv'), hueEl = document.getElementById('spa-hue');
+    if (!sv || !hueEl) return;
+    var hcol = 'hsl(' + Math.round(cur.hue) + ',100%,50%)';
+    sv.style.background = 'linear-gradient(to top,#000,rgba(0,0,0,0)),linear-gradient(to right,#fff,' + hcol + ')';
+    var th = document.getElementById('spa-sv-thumb');
+    if (th) { th.style.left = (cur.sat * 100) + '%'; th.style.top = ((1 - cur.val) * 100) + '%'; th.style.background = rgbStr(hsvToRgb(cur.hue, cur.sat, cur.val)); }
+    var hth = document.getElementById('spa-hue-thumb');
+    if (hth) { hth.style.left = (cur.hue / 360 * 100) + '%'; hth.style.background = hcol; }
+    var hex = document.getElementById('spa-pick-hex');
+    if (hex) hex.textContent = rgbStr(hsvToRgb(cur.hue, cur.sat, cur.val));
+  }
+
+  function pickFromPoint(sv, e) {
+    var r = sv.getBoundingClientRect();
+    var x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    var y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+    cur.sat = x; cur.val = 1 - y;
+    updatePick();
+  }
+  function hueFromPoint(hueEl, e) {
+    var r = hueEl.getBoundingClientRect();
+    var x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    cur.hue = x * 360;
+    updatePick();
+  }
+
+  function bindDrag(el, moveFn) {
+    el.addEventListener('pointerdown', function (e) {
+      dragging = el.id;
+      el.setPointerCapture(e.pointerId);
+      moveFn(el, e);
+      var mv = function (ev) { if (dragging === el.id) moveFn(el, ev); };
+      var up = function (ev) { if (dragging === el.id) { dragging = null; el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); } };
+      el.addEventListener('pointermove', mv);
+      el.addEventListener('pointerup', up);
+      el.addEventListener('pointercancel', up);
+    });
+  }
+
+  window.spaSettingsRender = function () {
+    var sv = document.getElementById('spa-sv'), hueEl = document.getElementById('spa-hue');
+    if (sv && !sv.querySelector('#spa-sv-thumb')) { var t = document.createElement('div'); t.id = 'spa-sv-thumb'; sv.appendChild(t); }
+    if (hueEl && !hueEl.querySelector('#spa-hue-thumb')) { var h = document.createElement('div'); h.id = 'spa-hue-thumb'; hueEl.appendChild(h); }
+    if (sv) bindDrag(sv, pickFromPoint);
+    if (hueEl) bindDrag(hueEl, hueFromPoint);
+    updatePick();
+
+    // user display
+    var nm = localStorage.getItem('spa_discord_name'), id = localStorage.getItem('spa_discord_id');
+    var n = document.getElementById('settings-user-name'); if (n) n.textContent = nm || 'Not signed in';
+    var i = document.getElementById('settings-user-id'); if (i) i.textContent = id ? ('ID ' + id) : 'Signed out';
+
+    // reflect saved preset state
+    var saved = localStorage.getItem(KEY);
+    document.querySelectorAll('.spa-bg-btn').forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.bg === saved) ? 'true' : 'false'); });
+    applyBg(saved === null ? null : saved);
+  };
+
+  window.spaBgPreset = function (name) {
+    var c = name === 'white' ? '#ffffff' : '#0a0c14';
+    applyBg(c);
+    localStorage.setItem(KEY, c);
+    document.querySelectorAll('.spa-bg-btn').forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.bg === name) ? 'true' : 'false'); });
+  };
+  window.spaBgApply = function () {
+    var c = rgbStr(hsvToRgb(cur.hue, cur.sat, cur.val));
+    applyBg(c);
+    localStorage.setItem(KEY, c);
+    document.querySelectorAll('.spa-bg-btn').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+  };
+  window.spaBgDefault = function () {
+    applyBg(null);
+    localStorage.removeItem(KEY);
+    document.querySelectorAll('.spa-bg-btn').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+  };
+
+  // restore on load
+  document.addEventListener('DOMContentLoaded', function () {
+    var saved = localStorage.getItem(KEY);
+    if (saved !== null) applyBg(saved);
+  });
+})();
 </script>
 </body>
 </html>
